@@ -526,23 +526,23 @@ require('lazy').setup({
       capabilities.textDocument.codeAction = nil -- completely remove support
 
       -- enable clangd by default
-      require('lspconfig').clangd.setup {
+      vim.lsp.config('clangd', {
         cmd = { 'clangd', '--clang-tidy', '--enable-config', '--pretty' }, -- Enables clang-tidy diagnostics
         init_options = {
           clangdFileStatus = true, -- Shows status in LSP info
           fallbackFlags = { '-std=c++17' }, -- Optional: fallback flags
         },
         capabilities = capabilities,
-      }
+      })
 
-      require('lspconfig').opencl_ls.setup {
+      vim.lsp.config('opencl_ls', {
         cmd = { 'opencl-language-server' },
         cmd_env = { OCL_ICD_VENDORS = '/usr/share/OpenCL/vendors' },
         init_options = { configuration = { deviceID = 0 } },
-      }
+      })
 
       -- enable ruff by default
-      require('lspconfig').ruff.setup {
+      vim.lsp.config('ruff', {
 
         init_options = {
           settings = {
@@ -554,7 +554,7 @@ require('lazy').setup({
         on_attach = function(client, bufnr)
           client.server_capabilities.hoverProvider = false
         end,
-      }
+      })
 
       vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
@@ -802,7 +802,6 @@ require('lazy').setup({
         yaml = { 'yamlfix' },
         xml = { 'xmlformatter' },
         opencl = { 'clang-format' },
-        kotlin = { 'ktfmt' },
         --
         -- You can use 'stop_after_first' to run the first available formatter from the list
         -- javascript = { "prettierd", "prettier", stop_after_first = true },
