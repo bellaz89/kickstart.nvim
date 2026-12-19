@@ -95,6 +95,14 @@ vim.g.maplocalleader = ' '
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
+-- Load the system Markdown parsers before filetype plugins start Tree-sitter.
+vim.treesitter.language.add('markdown', {
+  path = '/usr/lib64/tree-sitter/libtree-sitter-markdown.so',
+})
+vim.treesitter.language.add('markdown_inline', {
+  path = '/usr/lib64/tree-sitter/libtree-sitter-markdown-inline.so',
+})
+
 -- [[ Setting options ]]
 -- See `:help vim.opt`
 -- NOTE: You can change these options as you wish!
